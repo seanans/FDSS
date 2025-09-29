@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зворотній зв'язок - Інфо Хаб</title>
+</head>
+<body>
+<header>
+    <img src="logo.png" alt="Логотип Інфо Хаб" width="150" height="80">
+    <h1>Новинний портал "Інфо Хаб"</h1>
+    <h2>Зворотній зв'язок</h2>
+</header>
+
+<nav>
+    <a href="index.html">Головна сторінка</a>
+</nav>
+
+<main>
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Персональна інформація</legend>
+
+            <label for="fullname">Прізвище та ім'я:</label><br>
+            <input type="text" id="fullname" name="fullname" required><br><br>
+
+            <label for="email">E-mail:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="age">Вік:</label><br>
+            <input type="number" id="age" name="age" min="1" max="120" required><br><br>
+
+            <label for="education">Освіта:</label><br>
+            <select id="education" name="education" required>
+                <option value="">Оберіть освіту</option>
+                <option value="full">Повна</option>
+                <option value="incomplete">Неповна</option>
+                <option value="higher">Вища</option>
+                <option value="professional">Професійна</option>
+            </select><br><br>
+        </fieldset>
+
+        <br>
+
+        <label for="purpose">Мета зворотнього зв'язку:</label><br>
+        <select id="purpose" name="purpose" required>
+            <option value="">Оберіть мету</option>
+            <option value="cooperation">Співпраця</option>
+            <option value="complaint">Скарга на порушення права власності</option>
+            <option value="suggestion">Пропозиція</option>
+            <option value="error">Наявність помилки</option>
+        </select><br><br>
+
+        <label for="details">Детально:</label><br>
+        <textarea id="details" name="details" rows="10" cols="50" maxlength="1000" style="width: 400px; height: 150px;" required></textarea><br>
+        <small>Максимум 1000 символів</small><br><br>
+
+        <input type="checkbox" id="consent" name="consent" required>
+        <label for="consent">Я надаю згоду на обробку моєї персональної інформації</label><br><br>
+
+        <button type="submit">Відправити</button>
+        <button type="reset">Очистити форму</button>
+    </form>
+</main>
+
+<footer>
+    <p>&copy; 2025 Новинний портал "Інфо Хаб"</p>
+</footer>
+</body>
+</html>
