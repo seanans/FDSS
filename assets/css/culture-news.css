@@ -1,0 +1,160 @@
+/* feedback.css - Flexbox styles for feedback form */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Flex container for main */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Flex container for form */
+form {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Fieldset as flex container */
+fieldset {
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+legend {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #667eea;
+    padding: 0 10px;
+}
+
+/* Flex for label-input groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+    flex-shrink: 0;
+}
+
+small {
+    color: #6b7280;
+    font-size: 0.85em;
+    align-self: flex-start;
+}
+
+/* Flex for checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    order: 1;
+}
+
+.checkbox-group label {
+    order: 2;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+/* Flex container for buttons */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+button[type="submit"] {
+    flex-grow: 2;
+    order: 1;
+}
+
+button[type="reset"] {
+    background-color: #e5e7eb;
+    color: #374151;
+    flex-grow: 1;
+    order: 2;
+}
+
+button[type="reset"]:hover {
+    background-color: #d1d5db;
+}
+
+/* Flex properties for demonstration */
+fieldset > * {
+    align-self: stretch;
+}
+
+.form-group:first-child {
+    order: 0;
+}
+
+input[type="email"] {
+    flex-basis: 100%;
+}
+
+select {
+    flex-shrink: 0;
+}
+
+/* Adaptivity */
+@media (max-width: 768px) {
+    form {
+        padding: 25px;
+    }
+
+    fieldset {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 20px 10px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
