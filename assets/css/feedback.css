@@ -1,62 +1,6 @@
-/* feedback.css - Flexbox для форми зворотного зв'язку */
+/* feedback.css - Flexbox styles for the feedback form */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Arial', sans-serif;
-    line-height: 1.6;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-header {
-    background: rgba(31, 41, 55, 0.9);
-    color: white;
-    padding: 20px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-header h1 {
-    font-size: 2em;
-    margin: 10px 0;
-}
-
-header h2 {
-    font-size: 1.3em;
-    font-weight: 300;
-    color: #e5e7eb;
-}
-
-header img {
-    margin-bottom: 10px;
-}
-
-nav {
-    background-color: #1f2937;
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 10px 25px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-}
-
-nav a:hover {
-    background-color: #374151;
-}
-
-/* Flex контейнер для main */
+/* Main container uses flex to center the form */
 main {
     flex: 1;
     display: flex;
@@ -65,7 +9,7 @@ main {
     padding: 40px 20px;
 }
 
-/* Flex контейнер для форми */
+/* Form is a flex container with a column direction */
 form {
     background: white;
     padding: 40px;
@@ -74,207 +18,82 @@ form {
     max-width: 600px;
     width: 100%;
     display: flex;
-    flex-direction: column;
-    gap: 25px;
+    flex-direction: column; /* Stack form elements vertically */
 }
 
-/* Fieldset як flex контейнер */
+/* Fieldset is also a flex container */
 fieldset {
     border: 2px solid #667eea;
     border-radius: 8px;
-    padding: 25px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
 }
 
 legend {
     font-size: 1.3em;
     font-weight: bold;
     color: #667eea;
-    padding: 0 10px;
 }
 
-/* Flex для груп label-input */
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-label {
-    font-weight: 600;
-    color: #374151;
-    font-size: 0.95em;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="number"],
-select,
-textarea {
+/* Flex properties for form elements (flex-items) */
+input, select, textarea {
     padding: 12px;
-    border: 2px solid #d1d5db;
+    border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 1em;
-    font-family: 'Arial', sans-serif;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Let the details textarea grow if needed, but not shrink */
+textarea#details {
     flex-grow: 1;
-}
-
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="number"]:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-textarea {
-    resize: vertical;
-    min-height: 150px;
     flex-shrink: 0;
 }
 
+/* Align the help text to the start of the flex container */
 small {
-    color: #6b7280;
-    font-size: 0.85em;
     align-self: flex-start;
 }
 
-/* Flex для checkbox */
-.checkbox-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    flex-shrink: 0;
-    order: 1;
-}
-
-.checkbox-group label {
-    order: 2;
-    cursor: pointer;
-    flex-grow: 1;
-}
-
-/* Flex контейнер для кнопок */
+/* Container for buttons using flex for alignment */
 .button-group {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 10px;
+    justify-content: space-between;
 }
 
 button {
-    flex: 1;
-    min-width: 140px;
-    padding: 14px 28px;
+    flex-basis: 100px; /* Base width for buttons */
+    padding: 10px;
     border: none;
     border-radius: 6px;
-    font-size: 1em;
-    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    font-weight: 600;
 }
 
+/* Flex-grow allows the submit button to take more space */
 button[type="submit"] {
     background-color: #667eea;
     color: white;
-    order: 1;
-    flex-grow: 2;
-}
-
-button[type="submit"]:hover {
-    background-color: #5568d3;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    flex-grow: 2; /* Takes twice the space of the reset button */
+    order: 1;     /* Appears first */
 }
 
 button[type="reset"] {
     background-color: #e5e7eb;
     color: #374151;
-    order: 2;
-    flex-grow: 1;
+    flex-grow: 1; /* Takes remaining space */
+    order: 2;     /* Appears second */
 }
 
-button[type="reset"]:hover {
-    background-color: #d1d5db;
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-footer {
-    background-color: #1f2937;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    margin-top: auto;
-}
-
-/* Адаптивність */
+/* Responsive adjustments */
 @media (max-width: 768px) {
-    form {
-        padding: 25px;
-    }
-
-    fieldset {
-        padding: 20px;
-    }
-
+    /* Stack buttons vertically on smaller screens */
     .button-group {
         flex-direction: column;
     }
 
     button {
         width: 100%;
-        min-width: 100%;
     }
-}
-
-@media (max-width: 480px) {
-    main {
-        padding: 20px 10px;
-    }
-
-    form {
-        padding: 20px;
-    }
-
-    header h1 {
-        font-size: 1.5em;
-    }
-
-    header h2 {
-        font-size: 1.1em;
-    }
-}
-
-/* Додаткові flex властивості для демонстрації */
-fieldset > * {
-    align-self: stretch;
-}
-
-.form-group:first-child {
-    order: 0;
-}
-
-input[type="email"] {
-    flex-basis: 100%;
-}
-
-select {
-    flex-shrink: 0;
 }

@@ -9,10 +9,18 @@
 
 /* Base typography */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-top: 170px;
     font-family: 'Georgia', serif;
     line-height: 1.6;
     color: #333;
     background: linear-gradient(to bottom, #e0e7ff 0%, #fef3c7 100%) fixed;
+}
+
+h1, h2, h3 {
+    font-family: 'Verdana', sans-serif;
 }
 
 h1 {
@@ -21,7 +29,6 @@ h1 {
 }
 
 h2 {
-    font-family: 'Arial', sans-serif;
     font-size: 2em;
     font-weight: bold;
     color: #1f2937;
@@ -29,10 +36,9 @@ h2 {
 }
 
 h3 {
-    font-family: 'Verdana', sans-serif;
     font-size: 1.4em;
     font-weight: 600;
-    color: #374151;
+    color: #5b6680;
     margin: 15px 0;
 }
 
@@ -40,44 +46,18 @@ p {
     margin: 15px 0;
 }
 
-/* Lists */
-ul, ol {
-    margin: 15px 0;
-    padding-left: 30px;
-}
-
-li {
-    margin: 8px 0;
-    line-height: 1.8;
-}
-
 /* Links */
 a {
-    color: hsl(217, 91%, 60%); /* HSL */
+    color: hsl(217, 91%, 60%);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 a:hover {
-    color: rgb(37, 99, 235); /* RGB */
-}
-
-a:active {
-    color: #ff8c00; /* HEX */
+    color: rgb(37, 99, 235);
 }
 
 /* Attribute selector */
-a[href^="https"] {
-    font-weight: bold;
-    border-bottom: 2px solid transparent;
-    transition: border-bottom 0.3s ease;
-}
-
-a[href^="https"]:hover {
-    border-bottom: 2px solid #2563eb;
-}
-
-/* Attribute with value */
 a[target="_blank"]::after {
     content: " ↗";
     font-size: 0.8em;
@@ -87,25 +67,16 @@ a[target="_blank"]::after {
 header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 20px;
+    padding: 15px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    position: absolute;
-    top: 0;
     width: 100%;
     z-index: 1000;
-}
-
-header h1 {
-    font-size: 2.2em;
-    margin: 10px 0;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-}
-
-header h2 {
-    font-size: 1.3em;
-    font-weight: 300;
-    color: #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 170px;
 }
 
 header img {
@@ -116,16 +87,15 @@ header img {
 /* Navigation - shared */
 nav {
     background-color: #1f2937;
-    padding: 100px;
     text-align: center;
+    padding: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 100%;
 }
 
 nav a {
     color: white;
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 0 20px 10px;
     display: inline-block;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
@@ -133,10 +103,6 @@ nav a {
 nav a:hover {
     background-color: rgba(255,255,255,0.2);
     transform: translateY(-2px);
-}
-
-nav a:active {
-    color: #ff8c00;
 }
 
 /* Footer - shared */
@@ -147,21 +113,13 @@ footer {
     text-align: center;
     margin-top: 40px;
     position: relative;
-    z-index: 100;
-    transition: transform 3s ease;
+    transition: transform 1s ease;
+    transition-delay: 3s;
 }
+
 
 footer:focus {
     transform: scale(1.2);
-}
-
-footer h3 {
-    color: white;
-    margin-bottom: 15px;
-}
-
-footer p {
-    margin: 8px 0;
 }
 
 footer button {
@@ -180,144 +138,7 @@ footer button:hover {
     transform: scale(1.05);
 }
 
-footer a {
-    text-decoration: none;
-}
-
-footer a:active {
-    color: #ff8c00;
-}
-
-/* Buttons - shared */
-button {
-    border: none;
-    padding: 12px 24px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1em;
-    font-weight: 600;
-    background-color: #667eea;
-    color: white;
-    transition: transform 0.2s ease, background-color 0.3s ease;
-}
-
-button:hover {
-    background-color: #5568d3;
-    transform: scale(1.05) rotate(1deg);
-}
-
-button:active {
-    transform: scale(0.98);
-}
-
-/* Tables - shared */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: rgb(249, 250, 251);
-}
-
-th {
-    background-color: hsl(243, 75%, 59%);
-    color: white;
-    padding: 12px;
-    text-align: left;
-}
-
-td {
-    padding: 10px;
-    border: 1px solid #d1d5db;
-}
-
-tr:nth-child(even) {
-    background-color: #f9fafb;
-}
-
-tr:hover {
-    background-color: #e5e7eb;
-}
-
-caption {
-    font-size: 1.2em;
-    margin-bottom: 10px;
-    color: #374151;
-}
-
-tfoot td {
-    background-color: #667eea;
-    color: white;
-    font-weight: bold;
-    text-align: center;
-}
-
-/* Text effects - shared */
-b {
-    color: #dc2626;
-    font-weight: bold;
-}
-
-i {
-    color: #059669;
-    font-style: italic;
-}
-
-u {
-    text-decoration: underline;
-    text-decoration-color: #2563eb;
-    text-decoration-thickness: 2px;
-}
-
-em {
-    font-style: italic;
-    color: #7c3aed;
-}
-
-span {
-    font-weight: bold;
-    color: #667eea;
-}
-
-pre {
-    background-color: #f9fafb;
-    padding: 15px;
-    border-radius: 6px;
-    overflow-x: auto;
-    font-family: 'Courier New', monospace;
-    line-height: 1.8;
-    white-space: pre-wrap;
-}
-
-/* Forms - shared */
-label {
-    font-weight: 600;
-    color: #374151;
-    font-size: 0.95em;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="number"],
-select,
-textarea {
-    padding: 12px;
-    border: 2px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 1em;
-    font-family: 'Arial', sans-serif;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="number"]:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-/* Animation - shared */
+/* Main content fade-in animation */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -331,26 +152,12 @@ textarea:focus {
 
 main {
     animation: fadeIn 1s ease-out;
+    flex: 1;
 }
 
-/* Adaptivity - shared */
+/* Responsive adjustments */
 @media (max-width: 768px) {
-    h1 {
-        font-size: 1.6em;
-    }
-
-    h2 {
-        font-size: 1.5em;
-    }
-
-    h3 {
-        font-size: 1.1em;
-    }
-}
-
-@media (max-width: 480px) {
-    header img {
-        width: 100px;
-        height: auto;
-    }
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.5em; }
+    header, footer { padding: 15px; }
 }
