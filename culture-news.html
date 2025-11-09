@@ -11,16 +11,22 @@
 <header>
     <img src="assets/images/logo.png" alt="Логотип Інфо Хаб" width="150" height="80">
     <h1>Новинний портал "Інфо Хаб"</h1>
-
 </header>
 
 <nav>
     <a href="index.html">Головна сторінка</a>
 </nav>
 
+<div class="search-container">
+    <label for="newsSearch">Пошук за назвою:</label>
+    <input type="text" id="newsSearch" placeholder="Введіть назву новини...">
+</div>
+
 <main>
     <article>
-        <h3>Національний музей історії України відкрив нову експозицію</h3>
+        <h3 id="important-news-title">Національний музей історії України відкрив нову експозицію
+            <span id="attention-span"></span>
+        </h3>
         <img src="assets/images/museum.jpg" alt="Експозиція музею" width="300" height="200">
         <p>
             У Національному музеї історії України відкрилася виставка, присвячена археологічним знахідкам останніх п'яти років. Експозиція включає понад 200 артефактів.</p>
@@ -136,5 +142,6 @@
     <p><a href="index.html"><button>Повернутися на головну сторінку</button></a></p>
     <p>&copy; 2025 Новинний портал "Інфо Хаб"</p>
 </footer>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

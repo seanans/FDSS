@@ -14,11 +14,19 @@
 </header>
 
 <nav>
-    <a href="#about">Про портал</a> |
-    <a href="#staff">Працівники</a> |
-    <a href="hot-news.html">Гарячі новини</a> |
-    <a href="culture-news.html">Новини культури</a> |
-    <a href="economy-news.html">Новини економіки</a> |
+    <a href="#about">Про портал</a>
+    <a href="#staff">Працівники</a>
+    <a href="hot-news.html">Гарячі новини</a>
+    <div class="dropdown">
+        <a href="javascript:void(0);" class="dropbtn" id="cultureNavToggle">Новини культури ▼</a>
+        <div class="dropdown-content" id="cultureDropdownMenu">
+            <a href="culture-news.html#museum">Музеї</a>
+            <a href="culture-news.html#film">Кіно</a>
+            <a href="culture-news.html#opera">Опера</a>
+            <a href="culture-news.html#art">Мистецтво</a>
+        </div>
+    </div>
+    <a href="economy-news.html">Новини економіки</a>
     <a href="feedback.html">Зворотній зв'язок</a>
 </nav>
 
@@ -44,64 +52,66 @@
 
     <aside id="staff">
         <h2>Інформація про працівників та джерела</h2>
-        <table border="1">
-            <caption><strong>Склад редакції та джерела інформації</strong></caption>
-            <thead>
-            <tr>
-                <th>Посада</th>
-                <th>ПІБ</th>
-                <th>Стаж (роки)</th>
-                <th>Основні джерела</th>
-                <th>Контакт</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td rowspan="2">Головний редактор</td>
-                <td rowspan="2">Петренко Олександр Іванович</td>
-                <td rowspan="2">15</td>
-                <td>Офіційні прес-служби</td>
-                <td>+380441234567</td>
-            </tr>
-            <tr>
-                <td>Міжнародні агенції</td>
-                <td>editor&#64;infohub.ua</td>
-            </tr>
-            <tr>
-                <td>Редактор культури</td>
-                <td>Мельник Оксана Петрівна</td>
-                <td>8</td>
-                <td>Культурні інституції</td>
-                <td>+380441234568</td>
-            </tr>
-            <tr>
-                <td>Редактор економіки</td>
-                <td>Коваленко Дмитро Сергійович</td>
-                <td>10</td>
-                <td>Фінансові установи</td>
-                <td>+380441234569</td>
-            </tr>
-            <tr>
-                <td>Маркетолог</td>
-                <td>Андреєва Іванна Олегівна</td>
-                <td>5</td>
-                <td>Аналітика аудиторії</td>
-                <td>+380441234570</td>
-            </tr>
-            <tr>
-                <td>Фотокореспондент</td>
-                <td>Сидоренко Анна Олексіївна</td>
-                <td>6</td>
-                <td>Власна зйомка</td>
-                <td>+380441234571</td>
-            </tr>
-            </tbody>
-            <tfoot>
-            <tr>
-                <td colspan="5">Загальна кількість працівників: 12 осіб</td>
-            </tr>
-            </tfoot>
-        </table>
+        <div class="table-container">
+            <table>
+                <caption><strong>Склад редакції та джерела інформації</strong></caption>
+                <thead>
+                <tr>
+                    <th>Посада</th>
+                    <th>ПІБ</th>
+                    <th>Стаж (роки)</th>
+                    <th>Основні джерела</th>
+                    <th>Контакт</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td rowspan="2">Головний редактор</td>
+                    <td rowspan="2">Петренко Олександр Іванович</td>
+                    <td rowspan="2">15</td>
+                    <td>Офіційні прес-служби</td>
+                    <td>+380441234567</td>
+                </tr>
+                <tr>
+                    <td>Міжнародні агенції</td>
+                    <td>editor&#64;infohub.ua</td>
+                </tr>
+                <tr>
+                    <td>Редактор культури</td>
+                    <td>Мельник Оксана Петрівна</td>
+                    <td>8</td>
+                    <td>Культурні інституції</td>
+                    <td>+380441234568</td>
+                </tr>
+                <tr>
+                    <td>Редактор економіки</td>
+                    <td>Коваленко Дмитро Сергійович</td>
+                    <td>10</td>
+                    <td>Фінансові установи</td>
+                    <td>+380441234569</td>
+                </tr>
+                <tr>
+                    <td>Маркетолог</td>
+                    <td>Андреєва Іванна Олегівна</td>
+                    <td>5</td>
+                    <td>Аналітика аудиторії</td>
+                    <td>+380441234570</td>
+                </tr>
+                <tr>
+                    <td>Фотокореспондент</td>
+                    <td>Сидоренко Анна Олексіївна</td>
+                    <td>6</td>
+                    <td>Власна зйомка</td>
+                    <td>+380441234571</td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="5">Загальна кількість працівників: 12 осіб</td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
     </aside>
 
     <article id="editor">
@@ -118,7 +128,7 @@
 
         <h3>Освіта</h3>
         <ul>
-            <li>2000 р. - Київський національний університет імені Тараса Шевченка, факультет журналістики, диплом з відзнакою</li>
+            <li>2000 р. - КНУ ім. Т. Шевченка, факультет журналістики, диплом з відзнакою</li>
             <li>2010 р. - Магістратура з міжнародної журналістики, Варшавський університет</li>
             <li>2016 р. - Сертифікат програми "Media Management", Reuters Institute</li>
         </ul>
@@ -132,5 +142,6 @@
     <p><strong>Email:</strong> info&#64;infohub.ua</p>
     <p>&copy; 2025 Новинний портал "Інфо Хаб". Всі права захищені.</p>
 </footer>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

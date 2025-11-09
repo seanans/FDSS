@@ -1,98 +1,61 @@
-/* index.css - Styles specific to the main page */
+/* index.css */
 
-/* Header is positioned absolutely at the top */
-header {
-    position: absolute;
-    top: 0;
-}
-
-/* About section styling */
-#about {
-    background-color: rgba(255, 255, 255, 0.95);
-    margin: 20px;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    position: relative;
-    overflow-y: auto;
-    max-height: 400px;
-    transition: background-color 0.4s ease, box-shadow 0.4s ease, border-radius 0.4s ease;
-}
-
-/* Hover transition with multiple properties changed */
-#about:hover {
-    background-color: #ffffff;
-    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
-    border-radius: 16px;
-}
-
-/* Custom scrollbar for the #about section */
-#about::-webkit-scrollbar {
-    width: 10px;
-}
-#about::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-#about::-webkit-scrollbar-thumb {
-    background: #667eea;
-    border-radius: 5px;
-}
-#about::-webkit-scrollbar-thumb:hover {
-    background: #5568d3;
-}
-
-/* Editor section styling */
-#editor {
-    background: white;
+#about, #editor, #staff {
+    background: #fff;
     margin: 20px;
     padding: 30px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* On hover, shift 5px left and 5px up */
-#editor:hover {
-    transform: translate(-5px, -5px);
-    box-shadow: 8px 8px 15px rgba(0,0,0,0.2);
+/* Table responsiveness */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
 }
 
-/* Float property for the editor's image */
-#editor img {
-    float: left;
-    margin-right: 20px;
-    border-radius: 8px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
 }
 
-/* Pseudo-element to style the first line of the editor's biography */
-#editor p::first-line {
-    font-style: italic;
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background-color: #667eea;
+    color: white;
+}
+
+caption {
+    caption-side: top;
+    padding: 10px;
     font-weight: bold;
-    color: #667eea;
 }
 
-/* Staff section */
-#staff {
-    background-color: #ffffff;
-    margin: 20px;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+@media (max-width: 768px) {
+    #about, #editor, #staff {
+        margin: 10px;
+        padding: 20px;
+    }
 
+    table {
+        font-size: 0.9em;
+        min-width: 500px;
+    }
 
-#staff:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 12px rgba(0,0,0,0.15);
-}
+    th, td {
+        padding: 8px;
+    }
 
-/* Sibling combinator */
-h2 ~ p {
-    margin-top: 15px;
-}
-
-/* Adjacent combinator */
-h3 + ul, h3 + ol {
-    margin-top: 10px;
+    #editor img {
+        float: none;
+        display: block;
+        margin: 0 auto 15px;
+        width: 80%;
+    }
 }

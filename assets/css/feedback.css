@@ -48,11 +48,52 @@ input, select, textarea {
 textarea#details {
     flex-grow: 1;
     flex-shrink: 0;
+    width: 400px;
+    height: 150px;
+    transition: background-color 0.3s, border 0.3s, box-shadow 0.3s;
 }
 
 /* Align the help text to the start of the flex container */
 small {
     align-self: flex-start;
+}
+
+.tooltip-container {
+    position: relative;
+    width: 400px;
+}
+
+
+.tooltip-container:hover textarea#details {
+    background-color: #f4f5f7;
+    border: 2px solid #667eea;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+
+.tooltip-text {
+    visibility: hidden;
+    width: 220px;
+    background-color: #333;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 10px;
+
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 100%;
+    margin-left: 15px;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.9em;
+}
+
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
 }
 
 /* Container for buttons using flex for alignment */
@@ -94,6 +135,21 @@ button[type="reset"] {
     }
 
     button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    textarea#details,
+    .tooltip-container {
+        width: 100%;
+    }
+
+    .tooltip-text {
+        left: 0;
+        top: 100%;
+        margin-left: 0;
+        margin-top: 10px;
         width: 100%;
     }
 }

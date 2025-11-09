@@ -53,7 +53,10 @@
         </select><br><br>
 
         <label for="details">Детально:</label><br>
-        <textarea id="details" name="details" rows="10" cols="50" maxlength="1000" style="width: 400px; height: 150px;" required></textarea><br>
+        <div class="tooltip-container">
+            <textarea id="details" name="details" rows="10" cols="50" maxlength="1000" required></textarea>
+            <span class="tooltip-text">Дякуючи Вам, ми стаємо кращі! Конкретизуйте мету звернення, будь ласка.</span>
+        </div>
         <small>Максимум 1000 символів</small><br><br>
 
         <label for="consent">Я надаю згоду на обробку моєї персональної інформації</label><input type="checkbox" id="consent" name="consent" required><br><br>
@@ -67,5 +70,6 @@
 <footer>
     <p>&copy; 2025 Новинний портал "Інфо Хаб"</p>
 </footer>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
