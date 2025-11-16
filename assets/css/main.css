@@ -94,65 +94,66 @@ footer {
     margin-top: 40px;
 }
 
-/* --- Mobile and Tablet --- */
-@media (max-width: 768px) {
-    header {
-        height: auto;
-        padding: 10px;
-    }
+/* --- ЗАВДАННЯ 5: Адаптивність через JS --- */
+/* Ці класи додає/прибирає main.js замість @media запитів */
 
-    nav {
-        position: fixed;
-        top: 170px;
-        left: 0;
-        width: 200px;
-        height: calc(100vh - 170px);
-        overflow-y: auto;
-        background-color: #1f2937;
-        text-align: left;
-        padding: 0;
-        z-index: 900;
-    }
-
-    nav::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    nav::-webkit-scrollbar-thumb {
-        background: #667eea;
-        border-radius: 3px;
-    }
-
-    nav a, .dropbtn {
-        display: block;
-        padding: 15px 20px;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .dropdown-content {
-        position: static;
-        background-color: rgba(255,255,255,0.05);
-        box-shadow: none;
-    }
-
-    main {
-        padding-left: 200px;
-    }
-
-    footer {
-        font-size: 0.9em;
-    }
+/* 1. Стилі для режиму бічної панелі (width <= 768px) */
+body.layout-sidebar header {
+    height: auto;
+    padding: 10px;
 }
 
-@media (max-width: 480px) {
-    main {
-        padding-left: 0;
-    }
+body.layout-sidebar nav {
+    position: fixed;
+    top: 170px;
+    left: 0;
+    width: 200px;
+    height: calc(100vh - 170px);
+    overflow-y: auto;
+    text-align: left;
+    padding: 0;
+    z-index: 900;
+}
 
-    nav {
-        position: static;
-        width: 100%;
-        height: auto;
-        overflow: visible;
-    }
+body.layout-sidebar nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+body.layout-sidebar nav::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+body.layout-sidebar nav a,
+body.layout-sidebar .dropbtn {
+    display: block;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+body.layout-sidebar .dropdown-content {
+    position: static;
+    background-color: rgba(255,255,255,0.05);
+    box-shadow: none;
+}
+
+body.layout-sidebar main {
+    padding-left: 200px;
+}
+
+body.layout-sidebar footer {
+    font-size: 0.9em;
+}
+
+
+/* 2. Стилі для мобільного режиму (width <= 480px) */
+body.layout-mobile main {
+    padding-left: 0;
+}
+
+body.layout-mobile nav {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow: visible;
 }

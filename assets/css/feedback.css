@@ -64,7 +64,8 @@ small {
 }
 
 
-.tooltip-container:hover textarea#details {
+/* ЗАВДАННЯ 4: Замість :hover, тепер використовуємо клас .js-hover, який додає JS */
+.tooltip-container.js-hover textarea#details {
     background-color: #f4f5f7;
     border: 2px solid #667eea;
     box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
@@ -91,7 +92,8 @@ small {
     font-size: 0.9em;
 }
 
-.tooltip-container:hover .tooltip-text {
+/* ЗАВДАННЯ 4: Замість :hover, тепер використовуємо клас .js-hover */
+.tooltip-container.js-hover .tooltip-text {
     visibility: visible;
     opacity: 1;
 }
