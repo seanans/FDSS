@@ -1,0 +1,60 @@
+#about, #editor, #staff {
+  background: #fff;
+  margin: 20px;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Table responsiveness */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+thead {
+  background-color: #667eea;
+  color: white;
+}
+
+caption {
+  caption-side: top;
+  padding: 10px;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  #about, #editor, #staff {
+    margin: 10px;
+    padding: 20px;
+  }
+
+  table {
+    font-size: 0.9em;
+    min-width: 500px;
+  }
+
+  th, td {
+    padding: 8px;
+    padding: 8px;
+  }
+
+  #editor img {
+    float: none;
+    display: block;
+    margin: 0 auto 15px;
+    width: 80%;
+  }
+}

@@ -1,0 +1,25 @@
+<header>
+  <img src="assets/images/logo.png" alt="Логотип Інфо Хаб" width="150" height="80">
+  <h1>Новинний портал "Інфо Хаб"</h1>
+</header>
+
+<nav>
+  <a routerLink="/" fragment="about">Про портал</a>
+  <a routerLink="/" fragment="staff">Працівники</a>
+  <a href="#">Гарячі новини</a>
+
+  <div class="dropdown" (click)="toggleMenu($event)">
+    <a href="javascript:void(0);" class="dropbtn">
+      Новини культури ▼
+    </a>
+    <div class="dropdown-content" [class.show]="isMenuOpen">
+      <a routerLink="/news" fragment="museum" (click)="closeMenu($event)">Музеї</a>
+      <a routerLink="/news" fragment="film" (click)="closeMenu($event)">Кіно</a>
+      <a routerLink="/news" fragment="opera" (click)="closeMenu($event)">Опера</a>
+      <a routerLink="/news" fragment="art" (click)="closeMenu($event)">Мистецтво</a>
+    </div>
+  </div>
+
+  <a href="#">Новини економіки</a>
+  <a routerLink="/feedback">Зворотній зв'язок</a>
+</nav>

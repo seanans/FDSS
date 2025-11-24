@@ -1,0 +1,90 @@
+<main>
+  <form (ngSubmit)="onSubmit(feedbackForm)" #feedbackForm="ngForm">
+
+    <fieldset>
+      <legend>Персональна інформація</legend>
+
+      <label for="fullname">Прізвище та ім'я:</label><br>
+      <input
+        type="text"
+        id="fullname"
+        name="fullname"
+        [(ngModel)]="formData.fullname"
+        required
+      ><br><br>
+
+      <label for="email">E-mail:</label><br>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="formData.email"
+        required
+        email
+      ><br><br>
+
+      <label for="age">Вік:</label><br>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        [(ngModel)]="formData.age"
+        min="1"
+        max="120"
+        required
+      ><br><br>
+
+      <label for="education">Освіта:</label><br>
+      <select id="education" name="education" [(ngModel)]="formData.education" required>
+        <option value="">Оберіть освіту</option>
+        <option value="full">Повна</option>
+        <option value="incomplete">Неповна</option>
+        <option value="higher">Вища</option>
+        <option value="professional">Професійна</option>
+      </select><br><br>
+    </fieldset>
+
+    <br>
+
+    <label for="purpose">Мета зворотнього зв'язку:</label><br>
+    <select id="purpose" name="purpose" [(ngModel)]="formData.purpose" required>
+      <option value="">Оберіть мету</option>
+      <option value="cooperation">Співпраця</option>
+      <option value="complaint">Скарга на порушення права власності</option>
+      <option value="suggestion">Пропозиція</option>
+      <option value="error">Наявність помилки</option>
+    </select><br><br>
+
+    <label for="details">Детально:</label><br>
+    <div
+      class="tooltip-container"
+      [class.js-hover]="isTooltipActive"
+      (mouseenter)="isTooltipActive = true"
+      (mouseleave)="isTooltipActive = false"
+    >
+      <textarea
+        id="details"
+        name="details"
+        rows="10"
+        cols="50"
+        maxlength="1000"
+        [(ngModel)]="formData.details"
+        required
+      ></textarea>
+      <span class="tooltip-text">Дякуючи Вам, ми стаємо кращі! Конкретизуйте мету звернення, будь ласка.</span>
+    </div>
+    <small>Максимум 1000 символів</small><br><br>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="consent" name="consent" [(ngModel)]="formData.consent" required>
+      <label for="consent">Я надаю згоду на обробку моєї персональної інформації</label>
+    </div>
+    <br>
+
+    <div class="button-group">
+      <button type="submit" [disabled]="!feedbackForm.form.valid">Відправити</button>
+      <button type="button" (click)="feedbackForm.reset()">Очистити форму</button>
+    </div>
+
+  </form>
+</main>

@@ -1,0 +1,35 @@
+<div class="search-container">
+  <label for="newsSearch">Пошук за назвою:</label>
+  <input
+    type="text"
+    id="newsSearch"
+    placeholder="Введіть назву новини..."
+    (input)="onSearchInput($event)"
+  >
+</div>
+
+<main>
+  @for (item of filteredList; track item.title) {
+    <article [id]="item.id">
+      <h3>
+        {{ item.title }}
+        @if (item.id === 'museum') {
+          <span
+            id="attention-span"
+            [style.opacity]="attentionOpacity"
+          >{{ attentionText }}</span>
+        }
+      </h3>
+
+      <img [src]="item.image" [alt]="item.title" width="300" height="200">
+
+      <p>{{ item.description }}</p>
+      <p><em>Автор: {{ item.author }}</em></p>
+      <hr>
+    </article>
+  } @empty {
+    <div class="no-results">
+      <p>За вашим запитом новин не знайдено.</p>
+    </div>
+  }
+</main>
